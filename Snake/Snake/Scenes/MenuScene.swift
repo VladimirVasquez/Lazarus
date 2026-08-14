@@ -242,11 +242,11 @@ class MenuScene: SKScene {
 
         // ── Controls table ────────────────────────────────────
         let controls: [(String, String)] = [
-            ("👆 Swipe Up",    "Move Up"),
-            ("👇 Swipe Down",  "Move Down"),
-            ("👈 Swipe Left",  "Move Left"),
-            ("👉 Swipe Right", "Move Right"),
-            ("⏸  Tap Pause",  "Pause / Resume")
+            ("👆 Swipe or ▲",   "Move Up"),
+            ("👇 Swipe or ▼",   "Move Down"),
+            ("👈 Swipe or ◄",   "Move Left"),
+            ("👉 Swipe or ►",   "Move Right"),
+            ("⏸  Tap Pause",   "Pause / Resume")
         ]
 
         let startY: CGFloat = cardH / 2 - 78

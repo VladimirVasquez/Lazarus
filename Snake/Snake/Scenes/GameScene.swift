@@ -84,18 +84,20 @@ class GameScene: SKScene {
 
     private func setupLayout() {
         let hudH: CGFloat = 64
+        let dpadH: CGFloat = 110  // Space reserved for on-screen D-Pad buttons
         let margin: CGFloat = 12
         let available = CGSize(width: size.width - margin * 2,
-                               height: size.height - hudH - margin * 2)
+                               height: size.height - hudH - dpadH - margin * 2)
         let cW = available.width  / CGFloat(C.gridCols)
         let cH = available.height / CGFloat(C.gridRows)
         cellSize = min(cW, cH)
 
         let gridW = cellSize * CGFloat(C.gridCols)
         let gridH = cellSize * CGFloat(C.gridRows)
-        gridOrigin = CGPoint(x: (size.width - gridW) / 2, y: margin)
+        gridOrigin = CGPoint(x: (size.width - gridW) / 2, y: dpadH + margin)
 
         drawBorderAndGrid(gridW: gridW, gridH: gridH)
+        setupDPad(gridW: gridW, dpadH: dpadH)
     }
 
     private func drawBorderAndGrid(gridW: CGFloat, gridH: CGFloat) {
@@ -137,6 +139,41 @@ class GameScene: SKScene {
         lines.lineWidth = 0.4
         lines.zPosition = 0.5
         addChild(lines)
+    }
+
+    // MARK: - On-screen D-Pad Controls
+    private func setupDPad(gridW: CGFloat, dpadH: CGFloat) {
+        let cx = size.width / 2
+        let cy = dpadH / 2 + 5
+        let btnSize = CGSize(width: 44, height: 34)
+        let offset: CGFloat = 36
+
+        let buttons: [(String, String, CGPoint)] = [
+            ("▲", "btnUp",    CGPoint(x: cx,          y: cy + offset)),
+            ("▼", "btnDown",  CGPoint(x: cx,          y: cy - offset)),
+            ("◄", "btnLeft",  CGPoint(x: cx - offset * 1.3, y: cy)),
+            ("►", "btnRight", CGPoint(x: cx + offset * 1.3, y: cy))
+        ]
+
+        for (symbol, name, pos) in buttons {
+            let bg = SKShapeNode(rectOf: btnSize, cornerRadius: 6)
+            bg.fillColor   = C.green.withAlphaComponent(0.18)
+            bg.strokeColor = C.green
+            bg.lineWidth   = 1.2
+            bg.position    = pos
+            bg.name        = name
+            bg.zPosition   = 20
+            addChild(bg)
+
+            let label = SKLabelNode(text: symbol)
+            label.fontName             = "Courier-Bold"
+            label.fontSize             = 18
+            label.fontColor            = C.greenBright
+            label.verticalAlignmentMode = .center
+            label.name                 = name
+            label.zPosition            = 21
+            bg.addChild(label)
+        }
     }
 
     private func setupHUD() {
@@ -561,6 +598,30 @@ class GameScene: SKScene {
         let name = atPoint(loc).name ?? nodes(at: loc).compactMap { $0.name }.first
 
         switch name {
+        case "btnUp":
+            guard gameState == .playing else { return }
+            pendingDirection = .up
+            SoundManager.shared.playTick()
+            HapticManager.shared.tap()
+
+        case "btnDown":
+            guard gameState == .playing else { return }
+            pendingDirection = .down
+            SoundManager.shared.playTick()
+            HapticManager.shared.tap()
+
+        case "btnLeft":
+            guard gameState == .playing else { return }
+            pendingDirection = .left
+            SoundManager.shared.playTick()
+            HapticManager.shared.tap()
+
+        case "btnRight":
+            guard gameState == .playing else { return }
+            pendingDirection = .right
+            SoundManager.shared.playTick()
+            HapticManager.shared.tap()
+
         case "pauseBtn":
             guard gameState == .playing || gameState == .paused else { return }
             togglePause()
