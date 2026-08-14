@@ -204,4 +204,29 @@ class GameOverScene: SKScene {
             break
         }
     }
+
+    // MARK: - Keyboard Input (Mac Simulator)
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        for press in presses {
+            guard let key = press.key else { continue }
+            switch key.keyCode {
+            case .keyboardSpacebar, .keyboardReturnOrEnter, .keyboardUpArrow, .keyboardW:
+                SoundManager.shared.playTick()
+                HapticManager.shared.tap()
+                let scene = GameScene(size: size)
+                scene.scaleMode = .aspectFill
+                view?.presentScene(scene, transition: .fade(withDuration: 0.3))
+            case .keyboardEscape, .keyboardM:
+                SoundManager.shared.playTick()
+                HapticManager.shared.tap()
+                let scene = MenuScene(size: size)
+                scene.scaleMode = .aspectFill
+                view?.presentScene(scene, transition: .fade(withDuration: 0.4))
+            default:
+                break
+            }
+        }
+        super.pressesBegan(presses, with: event)
+    }
 }

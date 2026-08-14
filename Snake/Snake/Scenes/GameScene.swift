@@ -640,4 +640,51 @@ class GameScene: SKScene {
             break
         }
     }
+
+    // MARK: - Keyboard Input (Mac Simulator / Hardware Keyboard)
+
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
+        for press in presses {
+            guard let key = press.key else { continue }
+            switch key.keyCode {
+            case .keyboardUpArrow, .keyboardW:
+                if gameState == .playing {
+                    pendingDirection = .up
+                    SoundManager.shared.playTick()
+                    HapticManager.shared.tap()
+                }
+            case .keyboardDownArrow, .keyboardS:
+                if gameState == .playing {
+                    pendingDirection = .down
+                    SoundManager.shared.playTick()
+                    HapticManager.shared.tap()
+                }
+            case .keyboardLeftArrow, .keyboardA:
+                if gameState == .playing {
+                    pendingDirection = .left
+                    SoundManager.shared.playTick()
+                    HapticManager.shared.tap()
+                }
+            case .keyboardRightArrow, .keyboardD:
+                if gameState == .playing {
+                    pendingDirection = .right
+                    SoundManager.shared.playTick()
+                    HapticManager.shared.tap()
+                }
+            case .keyboardSpacebar, .keyboardP:
+                if gameState == .playing || gameState == .paused {
+                    togglePause()
+                }
+            case .keyboardEscape:
+                if gameState == .paused {
+                    let menu = MenuScene(size: size)
+                    menu.scaleMode = .aspectFill
+                    view?.presentScene(menu, transition: .fade(withDuration: 0.4))
+                }
+            default:
+                break
+            }
+        }
+        super.pressesBegan(presses, with: event)
+    }
 }

@@ -125,10 +125,10 @@ class MenuScene: SKScene {
         addChild(tapLbl)
 
         // ── Hint ─────────────────────────────────────────────
-        let hint = SKLabelNode(text: "swipe to control  •  ⏸ to pause")
+        let hint = SKLabelNode(text: "swipe  •  d-pad  •  ⌨️ keyboard (WASD / Arrows)")
         hint.fontName  = "Courier"
-        hint.fontSize  = 11
-        hint.fontColor = UIColor(white: 0.30, alpha: 1)
+        hint.fontSize  = 10
+        hint.fontColor = UIColor(white: 0.35, alpha: 1)
         hint.position  = CGPoint(x: cx, y: size.height * 0.13)
         hint.zPosition = 10
         addChild(hint)
@@ -242,11 +242,11 @@ class MenuScene: SKScene {
 
         // ── Controls table ────────────────────────────────────
         let controls: [(String, String)] = [
-            ("👆 Swipe or ▲",   "Move Up"),
-            ("👇 Swipe or ▼",   "Move Down"),
-            ("👈 Swipe or ◄",   "Move Left"),
-            ("👉 Swipe or ►",   "Move Right"),
-            ("⏸  Tap Pause",   "Pause / Resume")
+            ("⬆️ Up / W / ▲",    "Move Up"),
+            ("⬇️ Down / S / ▼",  "Move Down"),
+            ("⬅️ Left / A / ◄",  "Move Left"),
+            ("➡️ Right / D / ►", "Move Right"),
+            ("⏸ Space / P",     "Pause / Resume")
         ]
 
         let startY: CGFloat = cardH / 2 - 78
@@ -268,7 +268,7 @@ class MenuScene: SKScene {
             // Gesture label (left-aligned)
             let gestureLbl = SKLabelNode(text: gesture)
             gestureLbl.fontName  = "Courier-Bold"
-            gestureLbl.fontSize  = 13
+            gestureLbl.fontSize  = 12
             gestureLbl.fontColor = UIColor(white: 0.85, alpha: 1)
             gestureLbl.horizontalAlignmentMode = .left
             gestureLbl.verticalAlignmentMode   = .center
